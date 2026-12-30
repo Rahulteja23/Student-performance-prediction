@@ -1,34 +1,18 @@
-# Student Performance Prediction using Machine Learning
+# Student performance prediction
 
-## Problem Statement
-Predict student academic performance based on study hours and attendance using Machine Learning techniques.
+A small linear regression exercise using study hours and attendance to estimate exam marks. The [CSV](dataset/student_data.csv) contains just nine rows, with both inputs increasing together. This is a worked example of model evaluation.
 
-## Dataset
-The dataset contains the following features:
-- Study hours per day
-- Attendance percentage
-- Final exam marks
+## Run
 
-## Approach
-1. Loaded the dataset using Pandas.
-2. Performed train-test split to evaluate model performance.
-3. Used Linear Regression to model the relationship between features and marks.
-4. Evaluated the model using Mean Absolute Error.
+Use a Python environment with the packages in [requirements.txt](requirements.txt). From the repository root, run
 
-## Technologies Used
--> Python
--> Pandas
--> scikit-learn
+```bash
+python -m pip install -r requirements.txt
+python src/model.py
+```
 
-## Visualization
-- Actual vs Predicted Marks plot to evaluate model performance
-- Study Hours vs Marks plot to understand feature relationships
+The script resolves the CSV relative to its own location. It prints the mean absolute error (MAE) in marks and displays two scatter plots.
 
-## Results
-The model was able to predict student marks with reasonable accuracy on a small dataset, demonstrating the effectiveness of basic regression techniques.
+## Result and limitation
 
-## How to Run
-1. Install dependencies:
-   pip install -r requirements.txt
-2. Run the model:
-   python src/model.py
+With seed 42, seven examples train the model and two are held out. The training-median baseline has an MAE of 20.00 marks and the fitted model has an MAE of 0.86 marks. With only two test observations and strongly correlated features, these numbers give very little evidence for use with other students. A useful next test would hold out an entire class from a larger, appropriately anonymized dataset.

@@ -1,3 +1,5 @@
+from pathlib import Path
+
 import pandas as pd
 import matplotlib.pyplot as plt
 from sklearn.model_selection import train_test_split
@@ -5,7 +7,8 @@ from sklearn.linear_model import LinearRegression
 from sklearn.metrics import mean_absolute_error
 
 # Load dataset
-data = pd.read_csv("...student performance prediction/dataset/student_data.csv")
+dataset = Path(__file__).resolve().parents[1] / "dataset" / "student_data.csv"
+data = pd.read_csv(dataset)
 
 # Features and target
 X = data[['study_hours', 'attendance']]
@@ -25,7 +28,8 @@ predictions = model.predict(X_test)
 
 # Evaluate
 error = mean_absolute_error(y_test, predictions)
-print("Model trained successfully")
+print(f"Rows: {len(data)} | training: {len(y_train)} | holdout: {len(y_test)}")
+print("Median baseline MAE:", mean_absolute_error(y_test, [y_train.median()] * len(y_test)))
 print("Mean Absolute Error:", error)
 
 # Visualization 1: Actual vs Predicted Marks
@@ -45,3 +49,4 @@ plt.ylabel("Marks")
 plt.title("Study Hours vs Student Marks")
 plt.grid(True)
 plt.show()
+
